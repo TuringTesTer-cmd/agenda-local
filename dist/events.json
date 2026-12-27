@@ -17,7 +17,11 @@
       "image": "belen.jpg",
       "description": "Visita al belén artesanal durante las fiestas. Horario de mañana y tarde según el cartel publicado.",
       "schedule": "11:00–13:00 · 17:00–19:00",
-      "note": "El cartel distingue mañana y tarde; no está abierto a mediodía."
+      "note": "El cartel distingue mañana y tarde; no está abierto a mediodía.",
+      "coordinates": [
+        42.0267228,
+        -3.7568433
+      ]
     },
     {
       "id": "magia-cerca",
@@ -30,7 +34,11 @@
       "price": "Gratis",
       "image": "magia-cerca.jpg",
       "description": "Joaquín Matas ofrece cuatro pases de magia de cerca, de 20 minutos cada uno.",
-      "note": "Entrada libre hasta completar el aforo. El programa indica que no hay acceso en silla de ruedas."
+      "note": "Entrada libre hasta completar el aforo. El programa indica que no hay acceso en silla de ruedas.",
+      "coordinates": [
+        42.0267839,
+        -3.7567992
+      ]
     },
     {
       "id": "magia-leo",
@@ -42,7 +50,11 @@
       "place": "Plaza del Mercado Viejo",
       "price": "Gratis",
       "image": "magia-leo.jpg",
-      "description": "Un espectáculo de magia al aire libre para todos los públicos."
+      "description": "Un espectáculo de magia al aire libre para todos los públicos.",
+      "coordinates": [
+        42.0252221,
+        -3.7563655
+      ]
     },
     {
       "id": "escuela-28",
@@ -55,7 +67,11 @@
       "price": "Gratis",
       "image": "escuela-magos.jpg",
       "description": "Los niños aprenden trucos y se introducen en el mundo del ilusionismo.",
-      "note": "Inscripción previa: cultura@aytolerma.com"
+      "note": "Inscripción previa: cultura@aytolerma.com",
+      "coordinates": [
+        42.0266995,
+        -3.756533
+      ]
     },
     {
       "id": "cit-8d9e50a293d67bb7eb",
@@ -82,7 +98,11 @@
       "price": "6 €",
       "image": "aroma.jpg",
       "description": "Taller para elaborar una fragancia personal.",
-      "note": "Mayores de 16 años. Inscripción previa: cultura@aytolerma.com"
+      "note": "Mayores de 16 años. Inscripción previa: cultura@aytolerma.com",
+      "coordinates": [
+        42.0267313,
+        -3.756532
+      ]
     },
     {
       "id": "bienestar",
@@ -107,7 +127,11 @@
       "place": "Calle Audiencia",
       "price": "Gratis",
       "image": "precampanadas.jpg",
-      "description": "Despedida festiva del año con música en directo y campanadas anticipadas."
+      "description": "Despedida festiva del año con música en directo y campanadas anticipadas.",
+      "coordinates": [
+        42.0264507,
+        -3.7565469
+      ]
     },
     {
       "id": "cit-c9cefa5eb1c11b3f05",
@@ -147,7 +171,11 @@
       "place": "Plaza de Santa Clara",
       "price": "Gratis",
       "image": "juegos.jpg",
-      "description": "Juegos tradicionales para compartir una mañana en familia."
+      "description": "Juegos tradicionales para compartir una mañana en familia.",
+      "coordinates": [
+        42.0266396,
+        -3.7573842
+      ]
     },
     {
       "id": "carteros",
@@ -159,7 +187,11 @@
       "place": "Plaza del Mercado Viejo",
       "price": "Gratis",
       "image": "carteros.jpg",
-      "description": "Los carteros reales recogen las cartas de los niños destinadas a los Reyes Magos."
+      "description": "Los carteros reales recogen las cartas de los niños destinadas a los Reyes Magos.",
+      "coordinates": [
+        42.0252266,
+        -3.756382
+      ]
     },
     {
       "id": "reyes",
@@ -171,7 +203,11 @@
       "place": "Salida desde Plaza de Santa Clara",
       "price": "Gratis",
       "image": "reyes.jpg",
-      "description": "Recorrido de los Reyes de Oriente por la villa, reparto de caramelos, belén viviente y chocolatada final."
+      "description": "Recorrido de los Reyes de Oriente por la villa, reparto de caramelos, belén viviente y chocolatada final.",
+      "coordinates": [
+        42.0266021,
+        -3.7573906
+      ]
     },
     {
       "id": "cit-4615c9de38afa5d2f8",
