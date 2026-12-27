@@ -6,6 +6,32 @@ const capitalize=s=>s.charAt(0).toUpperCase()+s.slice(1);
 let today=getToday();
 $("#today").textContent=capitalize(formatDate(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
 let data;
+const agendaTabs=[$("#events-tab"),$("#map-tab")];
+function selectAgendaTab(index,focus=false){
+  const showMap=index===1;
+  $("#events-panel").hidden=showMap;
+  $("#map-panel").hidden=!showMap;
+  agendaTabs.forEach((tab,i)=>{
+    const selected=i===index;
+    tab.setAttribute("aria-selected",String(selected));
+    tab.tabIndex=selected?0:-1;
+  });
+  window.LermaMap?.setVisible(showMap);
+  if(focus)agendaTabs[index].focus();
+}
+agendaTabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>selectAgendaTab(i));
+  tab.addEventListener("keydown",event=>{
+    let next;
+    if(event.key==="ArrowLeft"||event.key==="ArrowRight")next=1-i;
+    else if(event.key==="Home")next=0;
+    else if(event.key==="End")next=1;
+    else return;
+    event.preventDefault();
+    selectAgendaTab(next,true);
+  });
+});
+selectAgendaTab(0);
 const categorySymbols={"Música":"♫","Música y danza":"♫","Música y tradiciones":"♫","Teatro":"★","Espectáculo":"✦","Exposición":"◇","Taller":"✎","Tradiciones":"✶"};
 function el(name,cls,text){const element=document.createElement(name);if(cls)element.className=cls;if(text!==undefined)element.textContent=text;return element}
 function showImage(event){$("#image-title").textContent=event.title;$("#dialog-image").src="img/"+event.image;$("#dialog-image").alt="Imagen publicada: "+event.title;$("#image-dialog").showModal()}

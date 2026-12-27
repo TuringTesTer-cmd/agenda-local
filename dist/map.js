@@ -4,7 +4,7 @@
   const panel = document.querySelector("#map-panel");
   const canvas = document.querySelector("#event-map");
   const status = document.querySelector("#map-status");
-  let map, marks, tileLayer, placesPromise, events = [], generation = 0, tilesFailed = false;
+  let map, marks, tileLayer, placesPromise, events = null, generation = 0, tilesFailed = false;
   const normalize = value => String(value || "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const valid = value => Array.isArray(value) && value.length === 2 &&
@@ -49,7 +49,7 @@
     return root;
   }
   function fitMarkers() {
-    if (!map || !marks || !marks.getLayers().length || canvas.hidden) return;
+    if (panel.hidden || !map || !marks || !marks.getLayers().length || canvas.hidden) return;
     map.fitBounds(marks.getBounds(),{padding:[26,26],maxZoom:18,animate:false});
   }
   function init() {
@@ -92,10 +92,10 @@
   }
   async function draw() {
     const current = ++generation;
-    if (!panel.open) return;
+    if (panel.hidden || events === null) return;
     try {
       const data = await catalog();
-      if (current !== generation || !panel.open) return;
+      if (current !== generation || panel.hidden) return;
       const venues = new Map();
       missing = 0;
       for (const event of events) {
@@ -137,10 +137,20 @@
       if(current !== generation) return;
       canvas.hidden=true;
       status.hidden=false;
-      status.textContent="El mapa no está disponible en este momento. Puedes consultar los eventos debajo.";
+      status.textContent="El mapa no está disponible en este momento. Puedes volver a la pestaña Eventos.";
       console.warn("Mapa de Lerma:",error);
     }
   }
-  panel.addEventListener("toggle", () => { if(panel.open) draw(); else generation++; });
-  window.LermaMap = { update(list) { events=list; draw(); } };
+  window.LermaMap = {
+    update(list) { events=list; if(!panel.hidden) draw(); },
+    setVisible(visible) {
+      if(visible) {
+        if(events === null){status.textContent="Cargando mapa…";status.hidden=false;return;}
+        draw();
+      } else {
+        generation++;
+        if(map) map.closePopup();
+      }
+    }
+  };
 })();

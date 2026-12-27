@@ -27,8 +27,8 @@ dialog{max-width:min(95vw,850px);width:fit-content;max-height:93vh;padding:1rem;
 
 /* Mapa de la agenda: un punto por lugar, sin rutas ni navegación externa. */
 .map-panel{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 1.45rem;padding:.7rem;box-shadow:0 4px 14px #253c3310}
-.map-panel summary{font-weight:750;color:var(--green);font-size:1.04rem;cursor:pointer;padding:.25rem .25rem .55rem;min-height:44px}
-.map-panel:not([open]) summary{padding-bottom:.25rem}
+
+
 .event-map{height:320px;width:100%;border-radius:10px;overflow:hidden;background:#e4e9e3;isolation:isolate;z-index:0}
 .event-map[hidden],#map-status[hidden]{display:none}
 #map-status{font-size:.77rem;color:var(--muted);margin:.55rem .15rem 0}
@@ -43,7 +43,7 @@ dialog{max-width:min(95vw,850px);width:fit-content;max-height:93vh;padding:1rem;
 .map-popup li{padding:.35rem 0;border-top:1px solid var(--line)}
 .map-popup li strong,.map-popup li span{display:block}
 .map-popup li span{color:var(--muted);font-size:14px}
-@media(max-width:500px){.map-panel{border-radius:12px;padding:.55rem}.event-map{height:246px}.map-panel summary{font-size:.98rem}.event-map .leaflet-popup-content{max-width:220px}}
+@media(max-width:500px){.map-panel{border-radius:12px;padding:.55rem}.event-map{height:246px}.event-map .leaflet-popup-content{max-width:220px}}
 
 /* Escritorio: portada completa, con una zona proporcional a la fotografía. */
 @media (min-width:851px){
@@ -51,3 +51,12 @@ dialog{max-width:min(95vw,850px);width:fit-content;max-height:93vh;padding:1rem;
   .hero-image{inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:1192/670;max-width:100%;background-size:cover;background-position:center;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,black 16%)}
   .hero-overlay{background:linear-gradient(90deg,#263d36 0%,rgba(38,61,54,.85) 34%,rgba(38,61,54,.22) 70%,transparent 100%)}
 }
+
+/* Selector de vista: la agenda se abre siempre sin mapa. */
+.agenda-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0 0 1.35rem}
+.agenda-tabs button{min-height:54px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font:inherit;font-weight:750;font-size:1.08rem;padding:.65rem .8rem;cursor:pointer;text-align:center;transition:background .15s,color .15s}
+.agenda-tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 3px 8px #263d3620}
+.agenda-tabs button:focus-visible{outline:3px solid #e6a14e;outline-offset:3px}
+#events-panel[hidden],#map-panel[hidden]{display:none!important}
+#map-panel .event-map{height:clamp(320px,58vh,540px)}
+@media(max-width:500px){.agenda-tabs{margin-bottom:1rem;gap:.45rem}.agenda-tabs button{min-height:52px}#map-panel .event-map{height:clamp(300px,54vh,430px)}}
