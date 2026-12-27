@@ -1,0 +1,33 @@
+"use strict";
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const path=require("path");
+const dist=path.join(__dirname,"..","dist");
+const nodes={};
+const node=tag=>({tag,children:[],textContent:"",
+  append(...items){this.children.push(...items)},
+  replaceChildren(...items){this.children=items},
+  setAttribute(){},addEventListener(){}});
+const document={querySelector(sel){return nodes[sel]??=node(sel)},createElement:node,addEventListener(){}};
+const events=[
+  {id:"old",title:"Evento pasado",start:"2026-12-26",category:"Cultura",time:"12:00"},
+  {id:"ongoing",title:"En curso",start:"2026-12-20",end:"2026-12-27",category:"Cultura",time:"12:00"},
+  {id:"today",title:"Hoy",start:"2026-12-27",category:"Cultura",time:"12:00"},
+  {id:"future",title:"Futuro",start:"2026-12-28",category:"Cultura",time:"12:00"}
+];
+let mapped;
+const window={LermaMap:{update(list){mapped=list}},matchMedia(){return {matches:false,addEventListener(){}}},addEventListener(){}};
+class FixedDate extends Date {constructor(...args){super(...(args.length?args:["2026-12-27T17:00:00+01:00"]))}}
+const ctx={document,window,navigator:{},Date:FixedDate,Intl,Map,console,
+  fetch:async()=>({ok:true,json:async()=>({updated:"2026-12-27",source:{url:"https://example.com"},events})})};
+const html=fs.readFileSync(path.join(dist,"index.html"),"utf8");
+assert.ok(!html.includes('data-filter='),"No hay pestañas de fechas");
+assert.ok(html.includes('name="robots" content="noindex'),"Se mantiene noindex");
+vm.runInNewContext(fs.readFileSync(path.join(dist,"app.js"),"utf8"),ctx);
+const read=n=>n.textContent+" "+n.children.map(read).join(" ");
+setImmediate(()=>{
+  assert.equal(nodes["#count"].textContent,"3 eventos");
+  assert.deepEqual(Array.from(mapped.map(x=>x.id)),["ongoing","today","future"]);
+  assert.ok(!read(nodes["#events"]).includes("Evento pasado"));
+  assert.ok(read(nodes["#events"]).includes("Futuro"));
+  console.log("Agenda: solo eventos vigentes y futuros, también en el mapa: OK");
+});

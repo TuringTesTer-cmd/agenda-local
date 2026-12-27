@@ -3,7 +3,7 @@ const fs=require("fs"),vm=require("vm"),assert=require("assert");
 const path=require("path");
 const dist=path.join(__dirname,"..","dist");
 const catalog=JSON.parse(fs.readFileSync(path.join(dist,"places.json")));
-const data=JSON.parse(fs.readFileSync(path.join(dist,"events.json")));
+
 let markers=[],nodes={};
 const node=tag=>({tag,children:[],textContent:"",hidden:false,open:true,
   append(...x){this.children.push(...x)},addEventListener(){},setAttribute(){},querySelectorAll(){return[]}});
@@ -19,7 +19,17 @@ vm.runInNewContext(fs.readFileSync(path.join(dist,"map.js"),"utf8"),ctx);
 const read=n=>n.textContent+" "+n.children.map(read).join(" ");
 const tick=()=>new Promise(r=>setTimeout(r,10));
 (async()=>{
-  const examples=data.events.filter(e=>["belen","magia-cerca","magia-leo","escuela-28","aroma","precampanadas","juegos","carteros","reyes"].includes(e.id));
+  const examples=[
+    ["belen","Belén monumental","Ayuntamiento"],
+    ["magia-cerca","Magia a quemarropa","Ayuntamiento"],
+    ["magia-leo","Magia con Leo","Plaza del Mercado Viejo"],
+    ["escuela-28","Escuela de magos","Casa Zabaco"],
+    ["aroma","Crea tu aroma","Casa Zabaco"],
+    ["precampanadas","Precampanadas","Calle Audiencia"],
+    ["juegos","Juegos populares","Plaza de Santa Clara"],
+    ["carteros","Servicio mágico postal","Plaza del Mercado Viejo"],
+    ["reyes","Cabalgata","Plaza de Santa Clara"],
+  ].map(([id,title,place])=>({id,title,place,start:"2027-01-03",time:"12:00"}));
   window.LermaMap.update(examples);await tick();
   assert.equal(markers.length,5,"Agrupar fichas por lugar");
   assert.ok(markers.some(m=>read(m.popup).includes("Escuela de magos")&&read(m.popup).includes("Crea tu aroma")));

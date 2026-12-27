@@ -36,8 +36,10 @@ la agenda.
 - [Programa navideño de Lerma](https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma):
   fichas iniciales y carteles del programa publicado.
 
-El importador conserva las fichas iniciales, detecta coincidencias, añade actos
-culturales próximos y excluye deportes y localidades ajenas. Si una fuente no
+El importador conserva las fichas vigentes, detecta coincidencias, añade actos
+culturales próximos, retira los eventos finalizados y excluye deportes y localidades ajenas.
+La agenda y el mapa muestran únicamente eventos de hoy, en curso o futuros; se
+conserva un evento de varios días hasta su fecha final inclusive. Si una fuente no
 responde, conserva los datos y consulta la otra; si ambas fallan, no sobrescribe
 ni publica una agenda vacía. La fecha «Última consulta» se actualiza tras una
 comprobación satisfactoria de ambas fuentes. Las imágenes se incorporan cuando
@@ -57,8 +59,8 @@ y cartografía de OpenStreetMap con atribución visible. Las coordenadas de
 los lugares del programa inicial proceden de su mapa publicado; la iglesia
 de San Juan se contrastó con su ficha en Iglesias cerca. La tabla de lugares
 verificados y sus fuentes está en `dist/places.json`.
-Se agrupan eventos por lugar, se actualizan los marcadores al cambiar los
-filtros y se incorporan las coordenadas publicadas por las fuentes cuando están
+Se agrupan eventos por lugar, los marcadores reflejan únicamente los eventos
+vigentes y se incorporan las coordenadas publicadas por las fuentes cuando están
 dentro de Lerma. No se asignan posiciones a eventos sin ubicación verificada.
 El mapa no solicita tu ubicación, no da indicaciones de navegación y necesita
 conexión para cargar la cartografía. La lista sigue disponible sin mapa.

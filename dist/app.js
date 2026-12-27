@@ -5,7 +5,7 @@ const getToday=()=>{const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europ
 const capitalize=s=>s.charAt(0).toUpperCase()+s.slice(1);
 let today=getToday();
 $("#today").textContent=capitalize(formatDate(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
-let data, filter="upcoming";
+let data;
 const categorySymbols={"Música":"♫","Música y danza":"♫","Música y tradiciones":"♫","Teatro":"★","Espectáculo":"✦","Exposición":"◇","Taller":"✎","Tradiciones":"✶"};
 function el(name,cls,text){const element=document.createElement(name);if(cls)element.className=cls;if(text!==undefined)element.textContent=text;return element}
 function showImage(event){$("#image-title").textContent=event.title;$("#dialog-image").src="img/"+event.image;$("#dialog-image").alt="Imagen publicada: "+event.title;$("#image-dialog").showModal()}
@@ -32,18 +32,15 @@ function card(e){
   node.append(media,body);return node
 }
 function render(){
-  const titles={upcoming:"Próximos eventos",past:"Eventos celebrados",all:"Todos los eventos"};
-  $("#list-title").textContent=titles[filter];
-  const events=data.events.filter(e=>filter==="all"||(filter==="upcoming"?(e.end||e.start)>=today:(e.end||e.start)<today)).sort((a,b)=>a.start.localeCompare(b.start)||(a.time||"99:99").localeCompare(b.time||"99:99"));
+  const events=data.events.filter(e=>(e.end||e.start)>=today).sort((a,b)=>a.start.localeCompare(b.start)||(a.time||"99:99").localeCompare(b.time||"99:99"));
   window.LermaMap?.update(events);
   $("#count").textContent=events.length+" "+(events.length===1?"evento":"eventos");
   const target=$("#events");target.replaceChildren();
-  if(!events.length){const empty=el("div","empty");empty.append(el("h3","","No hay eventos "+(filter==="past"?"celebrados":"disponibles")),el("p","","Consulta la agenda más adelante o revisa los demás eventos."));target.append(empty);return}
+  if(!events.length){const empty=el("div","empty");empty.append(el("h3","","No hay próximos eventos"),el("p","","Consulta la agenda más adelante."));target.append(empty);return}
   const groups=new Map();
-  for(const event of events){const key=event.end&&event.start<=today&&event.end>=today&&filter!=="all"?"ongoing":event.start;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(event)}
+  for(const event of events){const key=event.end&&event.start<=today&&event.end>=today?"ongoing":event.start;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(event)}
   for(const [key,items] of groups){const group=el("section","day-group");let text=key==="ongoing"?"En curso · puedes visitarlo hoy":capitalize(formatDate(key,{weekday:"long",day:"numeric",month:"long"}));if(key===today)text="Hoy · "+text;const header=el("h3","day-header");header.append(el("span","",text));const cards=el("div","day-cards");for(const item of items)cards.append(card(item));group.append(header,cards);target.append(group)}
 }
-for(const button of document.querySelectorAll(".tabs button"))button.onclick=()=>{filter=button.dataset.filter;for(const b of document.querySelectorAll(".tabs button")){b.classList.toggle("active",b===button);b.setAttribute("aria-pressed",String(b===button))}if(data)render()};
 function refresh(){today=getToday();$("#today").textContent=capitalize(formatDate(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));return fetch("events.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(value=>{data=value;$("#updated").textContent=formatDate(data.checked||data.updated,{day:"numeric",month:"long",year:"numeric"});render()}).catch(()=>{if(!data)$("#events").textContent="No se ha podido cargar la agenda. Comprueba tu conexión e inténtalo de nuevo.";else render()})}
 refresh();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});

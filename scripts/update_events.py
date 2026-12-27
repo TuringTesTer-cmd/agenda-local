@@ -277,6 +277,12 @@ def enrich_image(e,url):
         path.write_bytes(blob);e["image"]=file
     except Exception as exc:print(" ! Imagen no disponible:",e["title"],str(exc)[:160],file=sys.stderr)
 
+def prune_expired(data,today):
+    """Conservar solo eventos vigentes o futuros, según la fecha de Madrid."""
+    old=data["events"]
+    data["events"]=[e for e in old if dt.date.fromisoformat(e.get("end") or e["start"])>=today]
+    return len(old)-len(data["events"])
+
 def validate(data):
     ids=set()
     for e in data["events"]:
@@ -306,13 +312,14 @@ def run():
         except Exception as exc:print(f"{name}: ERROR {exc}",file=sys.stderr)
     if not success:raise SystemExit("Ninguna fuente respondió; se conserva la agenda previa.")
     added,changed=merge(data,candidates,download_images=not(args.no_images or args.dry_run))
+    removed=prune_expired(data,today)
     validate(data)
-    if added or changed:
+    if added or changed or removed:
         data["updated"]=today.isoformat()
     checked_changed=success==2 and data.get("checked")!=today.isoformat()
     if checked_changed:data["checked"]=today.isoformat()
-    if added or changed or checked_changed:
+    if added or changed or removed or checked_changed:
         if not args.dry_run:
             tmp=file.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");os.replace(tmp,file)
-    print(f"Resultado: {added} nuevos, {changed} modificados, {len(data['events'])} totales. "+("Simulación" if args.dry_run else "Fin"))
+    print(f"Resultado: {added} nuevos, {changed} modificados, {removed} finalizados retirados, {len(data['events'])} vigentes. "+("Simulación" if args.dry_run else "Fin"))
 if __name__=="__main__":run()

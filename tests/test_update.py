@@ -58,13 +58,23 @@ END:VCALENDAR
         self.assertEqual(u.merge(data, [{**e, "time":"18:00"}], False), (0, 1))
         self.assertEqual(data["events"][0]["time"], "18:00")
 
+    def test_prune_expired(self):
+        data={"events":[
+            {"id":"past","start":"2026-12-26"},
+            {"id":"ended","start":"2026-12-20","end":"2026-12-26"},
+            {"id":"ongoing","start":"2026-12-20","end":"2026-12-27"},
+            {"id":"today","start":"2026-12-27"},
+            {"id":"future","start":"2026-12-28"},
+        ]}
+        self.assertEqual(u.prune_expired(data,TODAY),2)
+        self.assertEqual([e["id"] for e in data["events"]],["ongoing","today","future"])
+        self.assertEqual(u.prune_expired(data,TODAY),0)
+
     def test_seed(self):
         data=json.loads((u.DIST/"events.json").read_text())
         u.validate(data)
         catalog=json.loads((u.DIST/"places.json").read_text())
-        ids={e["id"] for e in data["events"]}
-        for event_id,place in catalog["events"].items():
-            self.assertIn(event_id,ids)
+        for place in catalog["events"].values():
             self.assertIn(place,catalog["places"])
         for place in catalog["places"].values():
             self.assertIsNotNone(u.coordinates(*place["coordinates"]))
