@@ -44,3 +44,10 @@ dialog{max-width:min(95vw,850px);width:fit-content;max-height:93vh;padding:1rem;
 .map-popup li strong,.map-popup li span{display:block}
 .map-popup li span{color:var(--muted);font-size:14px}
 @media(max-width:500px){.map-panel{border-radius:12px;padding:.55rem}.event-map{height:246px}.map-panel summary{font-size:.98rem}.event-map .leaflet-popup-content{max-width:220px}}
+
+/* Escritorio: portada completa, con una zona proporcional a la fotografía. */
+@media (min-width:851px){
+  .hero{min-height:clamp(249px,30vw,440px);background:#263d36}
+  .hero-image{inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:1192/670;max-width:100%;background-size:cover;background-position:center;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,black 16%)}
+  .hero-overlay{background:linear-gradient(90deg,#263d36 0%,rgba(38,61,54,.85) 34%,rgba(38,61,54,.22) 70%,transparent 100%)}
+}
