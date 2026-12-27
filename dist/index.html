@@ -8,7 +8,10 @@
   <title>Lerma Cultural · Agenda</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
+  <script defer src="leaflet/leaflet.js"></script>
+  <script defer src="map.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -41,6 +44,11 @@
       </div>
     </div>
     <div class="section-title"><h2 id="list-title">Próximos eventos</h2><p id="count" aria-live="polite"></p></div>
+    <details id="map-panel" class="map-panel" open>
+      <summary>Mapa de eventos</summary>
+      <div id="event-map" class="event-map" aria-label="Mapa interactivo de los lugares de los eventos"></div>
+      <p id="map-status" role="status" hidden></p>
+    </details>
     <div id="events" class="events" aria-live="polite"><p class="loading">Cargando agenda…</p></div>
   </main>
   <footer><span>Lerma Cultural</span><span>Última consulta: <span id="updated">27 de diciembre de 2026</span></span></footer>

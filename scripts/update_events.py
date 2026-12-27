@@ -100,6 +100,13 @@ def category(title,extra=""):
         if re.search(pattern,both):return pattern_name
     return None
 
+def coordinates(lat,lon):
+    """Keep only published coordinates in or immediately around Lerma."""
+    try: lat,lon=float(lat),float(lon)
+    except (ValueError,TypeError):return None
+    if 41.98<lat<42.07 and -3.82<lon<-3.70:return [round(lat,7),round(lon,7)]
+    return None
+
 def stable(prefix,key):return prefix+"-"+hashlib.sha256(key.encode()).hexdigest()[:18]
 def sentence(s):
     s=clean(s)
@@ -154,6 +161,10 @@ def cit_candidates(raw,today):
         if last>start.date(): e["end"]=last.isoformat()
         if not all_day and end and end.date()==start.date():e["endTime"]=end.strftime("%H:%M")
         if loc or place:e["place"]=loc or place
+        geo=prop(p,"GEO")[1].split(";")
+        if len(geo)==2:
+            xy=coordinates(*geo)
+            if xy:e["coordinates"]=xy
         if prop(p,"STATUS")[1]=="CANCELLED":e["cancelled"]=True
         for params,value in p.get("ATTACH",[]):
             if any(x.lower().startswith("fmttype=image/") for x in params) and value.startswith("https://"):
@@ -182,6 +193,9 @@ def jcyl_candidates(rows,today):
         if DAY.fullmatch(end) and end>d:e["end"]=end
         if row.get("hora_fin"):e["endTime"]=clean(row["hora_fin"])
         if row.get("lugar_celebracion"):e["place"]=clean(row["lugar_celebracion"])
+        position=row.get("posicion") or {}
+        xy=coordinates(row.get("latitud"),row.get("longitud")) or coordinates(position.get("lat"),position.get("lon"))
+        if xy:e["coordinates"]=xy
         if row.get("precio"):e["price"]=clean(row["precio"])
         if row.get("imagen_evento_ampliada") or row.get("imagen_evento"):
             e["_image_url"]=html.unescape(row.get("imagen_evento_ampliada") or row.get("imagen_evento"))
@@ -271,6 +285,9 @@ def validate(data):
         dt.date.fromisoformat(e["start"])
         if e.get("end"):dt.date.fromisoformat(e["end"])
         if not e.get("title") or not e.get("category") or "time" not in e:raise ValueError("Ficha incompleta")
+        if e.get("coordinates") is not None:
+            xy=e["coordinates"]
+            if not isinstance(xy,list) or len(xy)!=2 or not coordinates(*xy):raise ValueError("Coordenadas fuera de Lerma")
         if e.get("image") and not (DIST/"img"/e["image"]).is_file():raise ValueError("Imagen no encontrada: "+e["image"])
         u=e.get("url") or data["source"]["url"]
         if urlparse(u).scheme!="https":raise ValueError("Fuente no HTTPS")

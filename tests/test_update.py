@@ -42,9 +42,12 @@ END:VCALENDAR
     def test_locality(self):
         base = dict(id_evento="1", nombre_localidad="Lerma",
                     nombre_provincia="Burgos", fecha_inicio="2026-12-29",
-                    titulo="Concierto de invierno", hora_inicio="20:00")
+                    titulo="Concierto de invierno", hora_inicio="20:00",
+                    latitud=42.02672, longitud=-3.75684)
         items = u.jcyl_candidates([base, {**base, "nombre_provincia":"Otra"}], TODAY)
         self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["coordinates"],[42.02672,-3.75684])
+        self.assertIsNone(u.coordinates(42.3432,-3.7173))
 
     def test_merge_idempotent(self):
         data = {"events": []}
@@ -56,7 +59,16 @@ END:VCALENDAR
         self.assertEqual(data["events"][0]["time"], "18:00")
 
     def test_seed(self):
-        u.validate(json.loads((u.DIST/"events.json").read_text()))
+        data=json.loads((u.DIST/"events.json").read_text())
+        u.validate(data)
+        catalog=json.loads((u.DIST/"places.json").read_text())
+        ids={e["id"] for e in data["events"]}
+        for event_id,place in catalog["events"].items():
+            self.assertIn(event_id,ids)
+            self.assertIn(place,catalog["places"])
+        for place in catalog["places"].values():
+            self.assertIsNotNone(u.coordinates(*place["coordinates"]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,8 @@ jobs:
           python-version: '3.12'
       - name: Comprobar el importador
         run: python -m unittest discover -s tests
+      - name: Comprobar el mapa
+        run: node tests/test_map.js
       - name: Consultar fuentes públicas
         if: github.event_name != 'push'
         run: python scripts/update_events.py

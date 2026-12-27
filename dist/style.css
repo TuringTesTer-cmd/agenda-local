@@ -24,3 +24,23 @@ dialog{max-width:min(95vw,850px);width:fit-content;max-height:93vh;padding:1rem;
 @media(max-width:345px){.mast-inner:has(.install-action:not([hidden])){flex-wrap:wrap}.install-action:not([hidden]){width:100%}}
 
 .cancelled{font-size:.73rem;font-weight:740;border-radius:7px;padding:.18rem .45rem;background:#f8e3e1;color:#8e2923;line-height:1.35}
+
+/* Mapa de la agenda: un punto por lugar, sin rutas ni navegación externa. */
+.map-panel{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 1.45rem;padding:.7rem;box-shadow:0 4px 14px #253c3310}
+.map-panel summary{font-weight:750;color:var(--green);font-size:1.04rem;cursor:pointer;padding:.25rem .25rem .55rem;min-height:44px}
+.map-panel:not([open]) summary{padding-bottom:.25rem}
+.event-map{height:320px;width:100%;border-radius:10px;overflow:hidden;background:#e4e9e3;isolation:isolate;z-index:0}
+.event-map[hidden],#map-status[hidden]{display:none}
+#map-status{font-size:.77rem;color:var(--muted);margin:.55rem .15rem 0}
+.map-marker{display:grid;place-items:center}
+.map-pin{display:grid;place-items:center;border:3px solid white;color:white;background:#345a46;border-radius:50%;width:32px;height:32px;font-size:16px;font-weight:800;line-height:1;box-shadow:0 2px 6px #20302d55}
+.map-marker:focus-visible .map-pin{outline:3px solid #d88a32;outline-offset:2px}
+.event-map .leaflet-control-zoom a{width:37px;height:37px;line-height:37px;font-size:26px}
+.event-map .leaflet-control-attribution{font-size:10px}
+.event-map .leaflet-popup-content{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.4;margin:15px 20px 15px 15px;color:var(--ink)}
+.map-popup h3{margin:0 0 .45rem;font-size:16px;color:var(--green)}
+.map-popup ul{padding:0;margin:0;list-style:none}
+.map-popup li{padding:.35rem 0;border-top:1px solid var(--line)}
+.map-popup li strong,.map-popup li span{display:block}
+.map-popup li span{color:var(--muted);font-size:14px}
+@media(max-width:500px){.map-panel{border-radius:12px;padding:.55rem}.event-map{height:246px}.map-panel summary{font-size:.98rem}.event-map .leaflet-popup-content{max-width:220px}}

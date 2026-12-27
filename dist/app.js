@@ -35,6 +35,7 @@ function render(){
   const titles={upcoming:"Próximos eventos",past:"Eventos celebrados",all:"Todos los eventos"};
   $("#list-title").textContent=titles[filter];
   const events=data.events.filter(e=>filter==="all"||(filter==="upcoming"?(e.end||e.start)>=today:(e.end||e.start)<today)).sort((a,b)=>a.start.localeCompare(b.start)||(a.time||"99:99").localeCompare(b.time||"99:99"));
+  window.LermaMap?.update(events);
   $("#count").textContent=events.length+" "+(events.length===1?"evento":"eventos");
   const target=$("#events");target.replaceChildren();
   if(!events.length){const empty=el("div","empty");empty.append(el("h3","","No hay eventos "+(filter==="past"?"celebrados":"disponibles")),el("p","","Consulta la agenda más adelante o revisa los demás eventos."));target.append(empty);return}

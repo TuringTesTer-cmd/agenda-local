@@ -1,0 +1,166 @@
+{
+  "places": {
+    "ayuntamiento": {
+      "name": "Ayuntamiento",
+      "aliases": [
+        "ayuntamiento",
+        "ayuntamiento de lerma",
+        "claustro del ayuntamiento",
+        "claustro del ayuntamiento de lerma",
+        "centro de interpretacion de lerma ayuntamiento",
+        "centro de interpretacion",
+        "centro de interpretacion de lerma"
+      ],
+      "coordinates": [
+        42.0267228,
+        -3.7568433
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "piedad": {
+      "name": "Espacio Escénico La Piedad",
+      "aliases": [
+        "espacio escenico la piedad",
+        "ee la piedad",
+        "e e la piedad",
+        "la piedad"
+      ],
+      "coordinates": [
+        42.0262881,
+        -3.7592903
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "zabaco": {
+      "name": "Casa Zabaco",
+      "aliases": [
+        "casa zabaco",
+        "casa de zabaco"
+      ],
+      "coordinates": [
+        42.0267504,
+        -3.7565577
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "plaza-mayor": {
+      "name": "Plaza Mayor",
+      "aliases": [
+        "plaza mayor",
+        "pza mayor",
+        "plaza mayor de lerma"
+      ],
+      "coordinates": [
+        42.0260346,
+        -3.7556679
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "mercado-viejo": {
+      "name": "Plaza del Mercado Viejo",
+      "aliases": [
+        "plaza del mercado viejo",
+        "plaza mercado viejo",
+        "pza del mercado viejo"
+      ],
+      "coordinates": [
+        42.0252221,
+        -3.7563655
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "santa-clara": {
+      "name": "Plaza de Santa Clara",
+      "aliases": [
+        "plaza de santa clara",
+        "plaza santa clara",
+        "pza de santa clara",
+        "salida desde plaza de santa clara"
+      ],
+      "coordinates": [
+        42.0266396,
+        -3.7573842
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "audiencia": {
+      "name": "Calle Audiencia",
+      "aliases": [
+        "calle audiencia",
+        "calle de la audiencia",
+        "c audiencia",
+        "c de la audiencia"
+      ],
+      "coordinates": [
+        42.0264507,
+        -3.7565469
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "manciles": {
+      "name": "Residencia Virgen de Manciles",
+      "aliases": [
+        "residencia virgen de manciles",
+        "residencia de ancianos virgen de manciles"
+      ],
+      "coordinates": [
+        42.024817,
+        -3.7526185
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "centro": {
+      "name": "Centro histórico",
+      "aliases": [
+        "centro historico",
+        "casco historico"
+      ],
+      "coordinates": [
+        42.0261083,
+        -3.756065
+      ],
+      "source": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
+    },
+    "san-juan": {
+      "name": "Iglesia de San Juan",
+      "aliases": [
+        "iglesia de san juan",
+        "iglesia san juan",
+        "iglesia de san juan bautista",
+        "iglesia san juan bautista",
+        "iglesia de la santa cruz"
+      ],
+      "coordinates": [
+        42.0268,
+        -3.75705
+      ],
+      "source": "https://iglesiascerca.org/iglesia/burgos/lerma/iglesia-de-san-juan-bautista-o-iglesia-de-la-santa-cruz"
+    }
+  },
+  "events": {
+    "belen": "ayuntamiento",
+    "luces": "plaza-mayor",
+    "leonardo": "piedad",
+    "vino": "piedad",
+    "rondalla": "piedad",
+    "cuento": "piedad",
+    "vermut": "centro",
+    "union": "piedad",
+    "mesa": "zabaco",
+    "corona": "zabaco",
+    "bota": "zabaco",
+    "danzas": "manciles",
+    "noel": "plaza-mayor",
+    "escuela-26": "zabaco",
+    "magia-altura": "piedad",
+    "magia-cerca": "ayuntamiento",
+    "magia-leo": "mercado-viejo",
+    "escuela-28": "zabaco",
+    "aroma": "zabaco",
+    "bienestar": "zabaco",
+    "precampanadas": "audiencia",
+    "juegos": "santa-clara",
+    "carteros": "mercado-viejo",
+    "reyes": "santa-clara"
+  }
+}

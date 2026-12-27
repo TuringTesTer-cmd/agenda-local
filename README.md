@@ -50,6 +50,19 @@ automáticamente porque el acceso a sus publicaciones no está garantizado.
 GitHub puede desactivar los workflows programados en repositorios públicos tras
 60 días sin actividad. Comprobar su estado en Actions si dejan de ejecutarse.
 
+## Mapa de eventos
+
+El mapa usa Leaflet 1.9.4 (licencia BSD-2-Clause, incluida en `dist/leaflet/LICENSE.txt`)
+y cartografía de OpenStreetMap con atribución visible. Las coordenadas de
+los lugares del programa inicial proceden de su mapa publicado; la iglesia
+de San Juan se contrastó con su ficha en Iglesias cerca. La tabla de lugares
+verificados y sus fuentes está en `dist/places.json`.
+Se agrupan eventos por lugar, se actualizan los marcadores al cambiar los
+filtros y se incorporan las coordenadas publicadas por las fuentes cuando están
+dentro de Lerma. No se asignan posiciones a eventos sin ubicación verificada.
+El mapa no solicita tu ubicación, no da indicaciones de navegación y necesita
+conexión para cargar la cartografía. La lista sigue disponible sin mapa.
+
 ## Prueba local
 
 Requiere Python 3.10+; no hay dependencias externas.
