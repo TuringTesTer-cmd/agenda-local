@@ -68,3 +68,11 @@ dialog{max-width:min(95vw,850px);width:fit-content;max-height:93vh;padding:1rem;
   .hero-frame .hero{position:static;isolation:auto;overflow:visible;background:transparent}
   .hero-frame .hero-image{inset:0 0 0 auto;height:100%;width:auto;aspect-ratio:1192/670;max-width:100%;background-size:cover;background-position:center}
 }
+
+/* Acceso externo después de las pestañas, sin alterar la vista activa. */
+.agenda-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:0 0 1.35rem}
+.agenda-actions .agenda-tabs{grid-column:span 2;margin:0}
+.facebook-cit{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font:inherit;font-weight:750;font-size:1.08rem;padding:.65rem .5rem;text-decoration:none}
+.facebook-cit:focus-visible{outline:3px solid #e6a14e;outline-offset:3px}
+.facebook-cit:hover{border-color:var(--green)}
+@media(max-width:500px){.agenda-actions{gap:.45rem;margin-bottom:1rem}.agenda-actions .agenda-tabs button,.facebook-cit{min-height:52px;font-size:.95rem;padding:.5rem .3rem}}
