@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
             settings.setSupportMultipleWindows(false);
             settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
             settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-            settings.setUserAgentString(settings.getUserAgentString()+" LermaNative/1.0");
+            settings.setUserAgentString(settings.getUserAgentString()+" LermaNative/1.1");
             web.setWebViewClient(new WebViewClient() {
                 @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                     if (!request.isForMainFrame()) return false;
@@ -90,7 +90,12 @@ public final class MainActivity extends Activity {
         if (host != null && (host.equalsIgnoreCase("facebook.com")
                 || host.equalsIgnoreCase("www.facebook.com")
                 || host.equalsIgnoreCase("m.facebook.com"))) {
-            if (openPackage(url,"com.facebook.katana") || openPackage(url,"com.facebook.lite")) return true;
+            // Prefer a native Facebook deep link, with HTTPS as a compatibility fallback.
+            // Facebook does not guarantee this custom scheme across all releases.
+            Uri deep = Uri.parse("fb://facewebmodal/f").buildUpon()
+                    .appendQueryParameter("href", url.toString()).build();
+            if (openPackage(deep,"com.facebook.katana") || openPackage(deep,"com.facebook.lite")
+                    || openPackage(url,"com.facebook.katana") || openPackage(url,"com.facebook.lite")) return true;
         }
         try {
             startActivity(new Intent(Intent.ACTION_VIEW,url).addCategory(Intent.CATEGORY_BROWSABLE));
@@ -104,7 +109,7 @@ public final class MainActivity extends Activity {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW,url);
             intent.setPackage(app);
-            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            // Explicit package launch: no browser category is needed.
             startActivity(intent);
             return true;
         } catch (ActivityNotFoundException | SecurityException error) {
