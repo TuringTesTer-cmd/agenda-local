@@ -48,6 +48,10 @@
     root.append(list);
     return root;
   }
+  function fitMarkers() {
+    if (!map || !marks || !marks.getLayers().length || canvas.hidden) return;
+    map.fitBounds(marks.getBounds(),{padding:[26,26],maxZoom:18,animate:false});
+  }
   function init() {
     if (map) return;
     if (typeof L === "undefined") throw Error("Leaflet no disponible");
@@ -66,6 +70,11 @@
       if ([...canvas.querySelectorAll(".leaflet-tile-loaded")].some(img => img.naturalWidth > 0)) { tilesFailed = false; setStatus(); }
     });
     marks = L.featureGroup().addTo(map);
+    map.on("popupclose", fitMarkers);
+    map.on("popupopen", () => {
+      const close=canvas.querySelector(".leaflet-popup-close-button");
+      if(close){close.setAttribute("aria-label","Cerrar");close.setAttribute("title","Cerrar");}
+    });
     tileLayer.addTo(map);
   }
   let missing = 0;
@@ -117,12 +126,12 @@
           title:venue.name + " · " + count + (count===1 ? " evento" : " eventos"),
           keyboard:true
         });
-        marker.bindPopup(popup(venue), {maxWidth:290,minWidth:190,maxHeight:240});
+        marker.bindPopup(popup(venue), {maxWidth:290,minWidth:190,maxHeight:canvas.clientHeight<280?150:230});
         marker.addTo(marks);
         marker.getElement()?.setAttribute("aria-label",marker.options.title);
       }
       if (venues.size===1) map.setView([...venues.values()][0].coordinates,18);
-      else map.fitBounds(marks.getBounds(),{padding:[26,26],maxZoom:18,animate:false});
+      else fitMarkers();
       setStatus();
     } catch (error) {
       if(current !== generation) return;

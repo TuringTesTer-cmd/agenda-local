@@ -7,8 +7,8 @@ const data=JSON.parse(fs.readFileSync(path.join(dist,"events.json")));
 let markers=[],nodes={};
 const node=tag=>({tag,children:[],textContent:"",hidden:false,open:true,
   append(...x){this.children.push(...x)},addEventListener(){},setAttribute(){},querySelectorAll(){return[]}});
-const map={invalidateSize(){},setView(){},fitBounds(){}};
-const feature={addTo(){return this},clearLayers(){markers=[]},getBounds(){return[]}};
+const map={invalidateSize(){},setView(){},fitBounds(){},on(){}};
+const feature={addTo(){return this},clearLayers(){markers=[]},getBounds(){return[]},getLayers(){return markers}};
 const L={map:()=>map,control:{zoom:()=>({addTo(){}})},tileLayer:()=>({on(){},addTo(){}}),
   featureGroup:()=>feature,divIcon:x=>x,marker:(position,options)=>({position,options,
     bindPopup(p){this.popup=p;return this;},addTo(){markers.push(this);return this;},getElement(){return node("div")}})};
