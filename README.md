@@ -1,2 +1,68 @@
-# lerma-cultural
-Eventos Culturales en Lerma -Burgos
+# Lerma Cultural
+
+Agenda cronológica de eventos culturales en Lerma (Burgos), diseñada para consultar
+desde el móvil sin Facebook, sin inicio de sesión y sin instalar una APK.
+
+## Publicación
+
+1. Subir este proyecto al repositorio público, rama `main`.
+2. En **Settings → Pages → Build and deployment**, elegir **GitHub Actions**.
+3. En **Actions → Actualizar y publicar agenda**, pulsar **Run workflow**.
+4. Si el primer despliegue acaba correctamente, abrir la URL de GitHub Pages
+   que muestra el job de publicación.
+
+La agenda también se despliega al modificar la rama main. El workflow consulta las
+fuentes a las 08:00, 12:00, 16:00 y 20:00, hora de Madrid, incluidos cambios de
+horario de verano. Las ejecuciones programadas pueden sufrir retrasos de GitHub.
+No hacen falta claves de API ni secretos propios. GitHub proporciona el token
+necesario para guardar cambios y desplegar Pages. El workflow requiere permiso
+de escritura sobre `main`.
+
+## Android
+
+Abrir la URL publicada en Chrome, pulsar **Instalar app** (o menú de Chrome →
+Añadir a pantalla de inicio/Instalar aplicación). La PWA se abre como aplicación,
+recupera datos al abrir y volver a primer plano y conserva una copia para uso
+sin conexión después de la primera carga. No hay que reinstalarla cuando cambie
+la agenda.
+
+## Fuentes
+
+- [CIT Lerma — agenda cultural](https://www.citlerma.com/agenda-cultural/):
+  calendario público ICS enlazado desde su web. No necesita cuenta de Google.
+- [Junta de Castilla y León — agenda cultural](https://analisis.datosabiertos.jcyl.es/explore/dataset/eventos-de-la-agenda-cultural-categorizados-y-geolocalizados/):
+  API pública de datos abiertos, licencia CC BY 4.0, filtrada por localidad
+  Lerma y provincia Burgos.
+- [Programa navideño de Lerma](https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma):
+  fichas iniciales y carteles del programa publicado.
+
+El importador conserva las fichas iniciales, detecta coincidencias, añade actos
+culturales próximos y excluye deportes y localidades ajenas. Si una fuente no
+responde, conserva los datos y consulta la otra; si ambas fallan, no sobrescribe
+ni publica una agenda vacía. La fecha «Última consulta» se actualiza tras una
+comprobación satisfactoria de ambas fuentes. Las imágenes se incorporan cuando
+hay adjuntos de imagen descargables de los orígenes permitidos; no se generan
+carteles ni horarios inventados. Revisar periódicamente las fuentes originales:
+no se garantiza cobertura de todos los eventos, cambios de fecha o
+cancelaciones que no se anuncien expresamente. No se consulta Facebook
+automáticamente porque el acceso a sus publicaciones no está garantizado.
+
+GitHub puede desactivar los workflows programados en repositorios públicos tras
+60 días sin actividad. Comprobar su estado en Actions si dejan de ejecutarse.
+
+## Prueba local
+
+Requiere Python 3.10+; no hay dependencias externas.
+
+```bash
+python -m unittest discover -s tests
+python scripts/update_events.py --dry-run
+python scripts/update_events.py
+python -m http.server 8000 --directory dist
+```
+
+Abrir http://localhost:8000. El contenido público está en `dist/`; el
+importador en `scripts/` y las pruebas en `tests/`.
+
+Los carteles y fotografías conservan sus autores y derechos originales. Antes
+de difundir material de terceros fuera de la agenda, comprobar sus permisos.
