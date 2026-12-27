@@ -67,7 +67,9 @@
       "url": "https://www.citlerma.com/agenda-cultural/",
       "sourceName": "CIT Lerma · Agenda cultural",
       "externalSource": "cit",
-      "place": "Casa Zabaco"
+      "place": "Casa Zabaco",
+      "image": "municipal-pdf-5ebc6dd1debf540669.webp",
+      "imageSourceUrl": "https://lerma.burgos.es/noticia/programa-navidad-2026"
     },
     {
       "id": "aroma",
@@ -117,7 +119,9 @@
       "url": "https://www.citlerma.com/agenda-cultural/",
       "sourceName": "CIT Lerma · Agenda cultural",
       "externalSource": "cit",
-      "place": "Ayuntamiento"
+      "place": "Ayuntamiento",
+      "image": "municipal-pdf-000820545be34d417f.webp",
+      "imageSourceUrl": "https://lerma.burgos.es/noticia/programa-navidad-2026"
     },
     {
       "id": "cit-8f81dc8520b5919e82",
@@ -129,7 +133,9 @@
       "url": "https://www.citlerma.com/agenda-cultural/",
       "sourceName": "CIT Lerma · Agenda cultural",
       "externalSource": "cit",
-      "place": "Espacio Escénico La Piedad"
+      "place": "Espacio Escénico La Piedad",
+      "image": "municipal-pdf-a6f968709663eb1f69.webp",
+      "imageSourceUrl": "https://lerma.burgos.es/noticia/programa-navidad-2026"
     },
     {
       "id": "juegos",

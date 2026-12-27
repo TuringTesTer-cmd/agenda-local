@@ -221,7 +221,7 @@ def image_bytes(url):
         if not ident:
             m=re.search(r"/file/d/([\w-]+)",p.path);ident=m.group(1) if m else ""
         if ident and re.fullmatch(r"[\w-]{10,100}",ident):url="https://drive.google.com/uc?"+urlencode({"export":"download","id":ident})
-    elif not (p.hostname or "").endswith(".jcyl.es"):
+    elif not ((p.hostname or "").endswith(".jcyl.es") or p.hostname in {"www.citlerma.com","citlerma.com","culturaburgos.es","media.lospueblosmasbonitosdeespana.org"}):
         return None
     blob,_,resolved=fetch(url,5_000_000)
     if blob.startswith(b"\xff\xd8\xff"):ext="jpg"
@@ -259,7 +259,16 @@ def merge(data,candidates,download_images=True):
                 if img_url and not same.get("image") and download_images:
                     enrich_image(same,img_url)
                 if same!=old:changes+=1
-            elif e.get("cancelled") and not same.get("cancelled"):same["cancelled"]=True; changes+=1
+            else:
+                old=dict(same)
+                if not same.get("image") and download_images:
+                    if e.get("image"):
+                        same["image"]=e["image"];same["imageSourceUrl"]=e["url"]
+                    elif img_url:enrich_image(same,img_url)
+                for k in ("place","description","price","coordinates"):
+                    if not same.get(k) and e.get(k):same[k]=e[k]
+                if e.get("cancelled"):same["cancelled"]=True
+                if same!=old:changes+=1
             continue
         if e.get("cancelled"):continue
         if img_url and download_images:enrich_image(e,img_url)
@@ -274,7 +283,7 @@ def enrich_image(e,url):
         if not result:return
         blob,extension=result; file=e["id"]+"."+extension
         path=DIST/"img"/file;path.parent.mkdir(exist_ok=True)
-        path.write_bytes(blob);e["image"]=file
+        path.write_bytes(blob);e["image"]=file;e["imageSourceUrl"]=e.get("url")
     except Exception as exc:print(" ! Imagen no disponible:",e["title"],str(exc)[:160],file=sys.stderr)
 
 def prune_expired(data,today):
@@ -302,11 +311,20 @@ def run():
     ap=argparse.ArgumentParser();ap.add_argument("--dry-run",action="store_true");ap.add_argument("--no-images",action="store_true");ap.add_argument("--cit-file",type=Path);ap.add_argument("--jcyl-file",type=Path);ap.add_argument("--date",type=dt.date.fromisoformat)
     args=ap.parse_args();today=args.date or dt.datetime.now(ZONE).date()
     file=DIST/"events.json";data=json.loads(file.read_text())
+    from importlib import import_module
+    extra=import_module("scripts.extra_sources" if __package__ else "extra_sources")
+    current=sys.modules[__name__]
     candidates=[];success=0
-    for name,get in (
+    sources=(
       ("CIT Lerma",lambda:cit_candidates(args.cit_file.read_bytes() if args.cit_file else fetch(CIT_FEED)[0],today)),
       ("Junta de Castilla y León",lambda:jcyl_candidates(json.loads(args.jcyl_file.read_text())["results"] if args.jcyl_file else load_jcyl(),today))
-    ):
+      ,
+      ("Cultura Burgos",lambda:extra.province(current,today)),
+      ("CIT Noticias",lambda:extra.cit_news(current,today)),
+      ("Pueblos Bonitos",lambda:extra.christmas(current,today)),
+      ("Ayuntamiento",lambda:extra.municipal(current,today,render=not(args.no_images or args.dry_run),existing=data["events"]))
+    )
+    for name,get in sources:
         try:
             items=get();candidates.extend(items);success+=1;print(f"{name}: {len(items)} actos culturales elegibles.")
         except Exception as exc:print(f"{name}: ERROR {exc}",file=sys.stderr)
@@ -316,7 +334,7 @@ def run():
     validate(data)
     if added or changed or removed:
         data["updated"]=today.isoformat()
-    checked_changed=success==2 and data.get("checked")!=today.isoformat()
+    checked_changed=success==len(sources) and data.get("checked")!=today.isoformat()
     if checked_changed:data["checked"]=today.isoformat()
     if added or changed or removed or checked_changed:
         if not args.dry_run:

@@ -34,15 +34,20 @@ la agenda.
   API pública de datos abiertos, licencia CC BY 4.0, filtrada por localidad
   Lerma y provincia Burgos.
 - [Programa navideño de Lerma](https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma):
-  fichas iniciales y carteles del programa publicado.
+  fichas y carteles del programa publicado, consultados automáticamente.
+- Cultura Burgos: API JSON pública, filtrada por sede Lerma (6825).
+- CIT Lerma: API pública de noticias; solo se importan actos con fecha completa y lugar local verificable.
+- Ayuntamiento: programas oficiales de Navidad en PDF. Se extraen tablas
+  cronológicas y se convierten a WebP las páginas individuales inequívocamente
+  asociadas a un acto; los PDF con otro formato se omiten hasta verificarlo.
 
 El importador conserva las fichas vigentes, detecta coincidencias, añade actos
 culturales próximos, retira los eventos finalizados y excluye deportes y localidades ajenas.
 La agenda y el mapa muestran únicamente eventos de hoy, en curso o futuros; se
 conserva un evento de varios días hasta su fecha final inclusive. Si una fuente no
-responde, conserva los datos y consulta la otra; si ambas fallan, no sobrescribe
+responde, conserva los datos y consulta las demás; si todas fallan, no sobrescribe
 ni publica una agenda vacía. La fecha «Última consulta» se actualiza tras una
-comprobación satisfactoria de ambas fuentes. Las imágenes se incorporan cuando
+comprobación satisfactoria de todas las fuentes. Las imágenes se incorporan cuando
 hay adjuntos de imagen descargables de los orígenes permitidos; no se generan
 carteles ni horarios inventados. Revisar periódicamente las fuentes originales:
 no se garantiza cobertura de todos los eventos, cambios de fecha o
@@ -67,7 +72,7 @@ conexión para cargar la cartografía. La lista sigue disponible sin mapa.
 
 ## Prueba local
 
-Requiere Python 3.10+; no hay dependencias externas.
+Requiere Python 3.10+; para PDF, Poppler (pdftotext y pdftoppm) y cwebp (o ImageMagick).
 
 ```bash
 python -m unittest discover -s tests
