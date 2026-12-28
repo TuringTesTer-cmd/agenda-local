@@ -59,6 +59,10 @@ GitHub puede desactivar los workflows programados en repositorios públicos tras
 
 ## Mapa de eventos
 
+La navegación por pestañas y el enlace Facebook CIT están ocultos por defecto.
+Para recuperarlos, cambiar `data-extras-enabled="false"` a `"true"` en
+`dist/index.html`. La agenda queda visible directamente cuando están desactivados.
+
 El mapa usa Leaflet 1.9.4 (licencia BSD-2-Clause, incluida en `dist/leaflet/LICENSE.txt`)
 y cartografía de OpenStreetMap con atribución visible. Las coordenadas de
 los lugares del programa inicial proceden de su mapa publicado; la iglesia

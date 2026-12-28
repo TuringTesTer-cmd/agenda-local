@@ -7,7 +7,16 @@ let today=getToday();
 $("#today").textContent=capitalize(formatDate(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
 let data;
 const agendaTabs=[$("#events-tab"),$("#map-tab")];
+const agendaActions=$("#agenda-actions");
+const extrasEnabled=agendaActions.getAttribute("data-extras-enabled")==="true";
+agendaActions.hidden=!extrasEnabled;
+agendaTabs[1].disabled=!extrasEnabled;
+if(!extrasEnabled){
+  $("#events-panel").removeAttribute("role");
+  $("#events-panel").setAttribute("aria-labelledby","list-title");
+}
 function selectAgendaTab(index,focus=false){
+  if(!extrasEnabled)index=0;
   const showMap=index===1;
   $("#events-panel").hidden=showMap;
   $("#map-panel").hidden=!showMap;
@@ -17,7 +26,7 @@ function selectAgendaTab(index,focus=false){
     tab.tabIndex=selected?0:-1;
   });
   window.LermaMap?.setVisible(showMap);
-  if(focus)agendaTabs[index].focus();
+  if(focus&&extrasEnabled)agendaTabs[index].focus();
 }
 agendaTabs.forEach((tab,i)=>{
   tab.addEventListener("click",()=>selectAgendaTab(i));
