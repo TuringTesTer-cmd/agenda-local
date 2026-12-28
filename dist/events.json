@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "source": {
     "name": "Programa de Navidad de Lerma · Los Pueblos Más Bonitos de España",
     "url": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
@@ -21,39 +21,6 @@
       "coordinates": [
         42.0267228,
         -3.7568433
-      ]
-    },
-    {
-      "id": "magia-cerca",
-      "start": "2026-12-27",
-      "time": "12:00",
-      "schedule": "12:00 · 13:30 · 17:00 · 18:00",
-      "title": "Magia a quemarropa",
-      "category": "Espectáculo",
-      "place": "Centro de Interpretación de Lerma (Ayuntamiento)",
-      "price": "Gratis",
-      "image": "magia-cerca.jpg",
-      "description": "Joaquín Matas ofrece cuatro pases de magia de cerca, de 20 minutos cada uno.",
-      "note": "Entrada libre hasta completar el aforo. El programa indica que no hay acceso en silla de ruedas.",
-      "coordinates": [
-        42.0267839,
-        -3.7567992
-      ]
-    },
-    {
-      "id": "magia-leo",
-      "start": "2026-12-27",
-      "time": "13:00",
-      "endTime": "13:45",
-      "title": "Magia con Leo Bordigoni",
-      "category": "Espectáculo",
-      "place": "Plaza del Mercado Viejo",
-      "price": "Gratis",
-      "image": "magia-leo.jpg",
-      "description": "Un espectáculo de magia al aire libre para todos los públicos.",
-      "coordinates": [
-        42.0252221,
-        -3.7563655
       ]
     },
     {
