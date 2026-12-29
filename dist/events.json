@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "source": {
     "name": "Programa de Navidad de Lerma · Los Pueblos Más Bonitos de España",
     "url": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
@@ -22,37 +22,6 @@
         42.0267228,
         -3.7568433
       ]
-    },
-    {
-      "id": "escuela-28",
-      "start": "2026-12-28",
-      "time": "12:00",
-      "endTime": "13:00",
-      "title": "Escuela de magos",
-      "category": "Taller",
-      "place": "Casa Zabaco",
-      "price": "Gratis",
-      "image": "escuela-magos.jpg",
-      "description": "Los niños aprenden trucos y se introducen en el mundo del ilusionismo.",
-      "note": "Inscripción previa: cultura@aytolerma.com",
-      "coordinates": [
-        42.0266995,
-        -3.756533
-      ]
-    },
-    {
-      "id": "cit-8d9e50a293d67bb7eb",
-      "start": "2026-12-28",
-      "time": "17:30",
-      "title": "Taller infantil: ¡Manos a la Navidad!",
-      "category": "Taller",
-      "description": "",
-      "url": "https://www.citlerma.com/agenda-cultural/",
-      "sourceName": "CIT Lerma · Agenda cultural",
-      "externalSource": "cit",
-      "place": "Casa Zabaco",
-      "image": "municipal-pdf-5ebc6dd1debf540669.webp",
-      "imageSourceUrl": "https://lerma.burgos.es/noticia/programa-navidad-2026"
     },
     {
       "id": "aroma",
