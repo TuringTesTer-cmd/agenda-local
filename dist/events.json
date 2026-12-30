@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "source": {
     "name": "Programa de Navidad de Lerma · Los Pueblos Más Bonitos de España",
     "url": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
@@ -22,36 +22,6 @@
         42.0267228,
         -3.7568433
       ]
-    },
-    {
-      "id": "aroma",
-      "start": "2026-12-29",
-      "time": "17:30",
-      "endTime": "19:00",
-      "title": "Crea tu aroma",
-      "category": "Taller",
-      "place": "Casa Zabaco",
-      "price": "6 €",
-      "image": "aroma.jpg",
-      "description": "Taller para elaborar una fragancia personal.",
-      "note": "Mayores de 16 años. Inscripción previa: cultura@aytolerma.com",
-      "coordinates": [
-        42.0267313,
-        -3.756532
-      ]
-    },
-    {
-      "id": "bienestar",
-      "start": "2026-12-29",
-      "time": "19:00",
-      "endTime": "20:30",
-      "title": "Esencia de bienestar",
-      "category": "Taller",
-      "place": "Casa Zabaco",
-      "price": "6 €",
-      "image": "bienestar.jpg",
-      "description": "Elaboración artesanal de barritas sólidas de masaje, con aromas y formas personalizados.",
-      "note": "Mayores de 16 años."
     },
     {
       "id": "precampanadas",
