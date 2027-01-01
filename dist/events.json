@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "source": {
     "name": "Programa de Navidad de Lerma · Los Pueblos Más Bonitos de España",
     "url": "https://lospueblosmasbonitosdeespana.org/planifica/navidad/pueblo/lerma"
@@ -21,22 +21,6 @@
       "coordinates": [
         42.0267228,
         -3.7568433
-      ]
-    },
-    {
-      "id": "precampanadas",
-      "start": "2026-12-31",
-      "time": "20:00",
-      "endTime": "20:45",
-      "title": "Precampanadas de fin de año",
-      "category": "Música y tradiciones",
-      "place": "Calle Audiencia",
-      "price": "Gratis",
-      "image": "precampanadas.jpg",
-      "description": "Despedida festiva del año con música en directo y campanadas anticipadas.",
-      "coordinates": [
-        42.0264507,
-        -3.7565469
       ]
     },
     {
